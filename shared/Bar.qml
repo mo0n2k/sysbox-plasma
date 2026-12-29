@@ -9,7 +9,15 @@ Item {
     property bool warns: false          // whether a high value is bad, for looks with a red zone
 
     readonly property string style: look.v.bars
-    readonly property real cleanValue: Math.max(0, Math.min(1, value || 0))
+    property bool glides: false         // moves smoothly to a value that is far away
+
+    // Goes to a new value in a few quick steps, for looks that sweep.
+    property real shown: value || 0
+    Behavior on shown {
+        enabled: root.look.motion === "sweep"
+        NumberAnimation { duration: 400 }
+    }
+    readonly property real cleanValue: Math.max(0, Math.min(1, shown))
     readonly property real split: warns && look.v.redZone ? 0.8 : 1
 
     implicitHeight: look.barHeight
@@ -26,7 +34,7 @@ Item {
             color: root.cleanValue > root.split ? root.look.warning : root.look.bar
             // Only jumps glide. A step of a pixel or two isn't worth redrawing the screen for.
             Behavior on width {
-                enabled: Math.abs(root.cleanValue * root.width - fillBar.width) > 6
+                enabled: root.glides && Math.abs(root.cleanValue * root.width - fillBar.width) > 6
                 NumberAnimation { duration: root.look.fade * 1.6; easing.type: Easing.OutCubic }
             }
         }

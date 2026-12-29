@@ -27,16 +27,13 @@ Item {
         visible: !root.active
     }
 
-    Rectangle {
+    Cursor {
         id: block
-        property bool lit: true
-        visible: root.cursor && !root.active && lit
-        width: Math.round(still.font.pixelSize * 0.55)
-        height: still.font.pixelSize
+        look: root.look
+        visible: root.cursor && !root.active
+        size: still.font.pixelSize
         anchors.verticalCenter: parent.verticalCenter
         x: (still.horizontalAlignment === Text.AlignHCenter ? (still.width + still.paintedWidth) / 2 : still.paintedWidth) + 5
-        color: root.look.accent
-        Timer { interval: 600; repeat: true; running: root.cursor; onTriggered: block.lit = !block.lit }
     }
 
     Row {

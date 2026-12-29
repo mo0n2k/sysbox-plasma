@@ -155,6 +155,7 @@ Item {
                     Layout.fillWidth: true
                     Layout.topMargin: theLook.gap * 0.6
                     visible: view.showBar
+                    glides: true
                     look: theLook
                     value: view.player.length > 0 ? view.player.position / view.player.length : 0
                 }

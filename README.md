@@ -5,13 +5,14 @@ themes, of the [sysbox](https://github.com/mo0n2k/sysbox) system monitor for the
 
 Each one is its own widget, so you can add, move and resize them separately.
 
+![The system monitor in several looks](docs/monitor.png)
+
 ![The now playing widget in three looks](docs/preview.png)
 
 | Widget | What it shows |
 | --- | --- |
+| **sysbox** | A system monitor: CPU, GPU, memory, temperature, network, storage and more |
 | **sysbox now playing** | The song that is playing: cover, title, artist, album, progress and controls |
-
-A system monitor is on its way.
 
 ## Install
 
@@ -48,6 +49,30 @@ colors, sizes, spacing and motion.
 The now playing widget can also take its accent color from the album cover, use the blurred cover as its background,
 be wide or tall, and leave out any part you don't want.
 
+## What the system monitor shows
+
+| Stat | Parts |
+| --- | --- |
+| cpu | bar, graph, one bar per core, clock, load |
+| gpu | bar, graph, clock, memory |
+| ram | bar, graph, used, total, swap |
+| temperature | cpu, gpu |
+| network | graph, download, upload, totals since the computer started |
+| storage | bar, used, free, read, write, for all drives together or one of them |
+| battery | bar, state. Only on a computer that has one |
+| power | graph and number for the graphics card |
+| system | date, time, uptime, system, kernel |
+| processes | the programs that use the most cpu or ram |
+
+On its "Stats" page you turn each stat and each part on or off, put them in order, and choose 1 to 4 columns, how
+often it updates, how long the graphs are, and the units. Power, system and processes are off at first.
+
+To get separate panels, add the widget more than once and give each one its own stats. If a widget is too small for
+what it shows, everything shrinks to fit.
+
+The numbers come from Plasma's own sensor service, the one System Monitor uses. What your computer doesn't report
+shows as "n/a". The battery stat hasn't been tried on a real laptop yet.
+
 ## How now playing works
 
 It reads players over MPRIS through the same module as Plasma's own Media Player widget. No Spotify login or API key.
@@ -62,12 +87,17 @@ The only thing it loads from the internet is the album cover, from the address t
 
 Measured in a small test window on a Ryzen desktop, as a share of one CPU core:
 
-| Look | CPU |
+| Widget | CPU |
 | --- | --- |
-| paused or nothing playing | 0% |
-| playing, sysbox theme | 0.05% |
-| playing, outline theme | 0.15% |
-| playing, with an animated outline or aurora | about 1% |
+| now playing, paused or nothing playing | 0% |
+| now playing, sysbox theme | 0.05% |
+| now playing, outline theme | 0.15% |
+| system monitor, as it comes | 0.1% |
+| system monitor, with processes | about 1% |
+| either one with an animated outline or aurora | about 1% |
+
+While a system monitor is showing, Plasma's sensor service uses about 0.3% more, and 0.15% on top of that to read an
+NVIDIA card. The monitor only reads what it shows, and draws once per update.
 
 ## For developers
 
@@ -109,10 +139,12 @@ The themes and the default colors are in `shared/themes.js`. "sysbox blue" is `#
 
 `shared` only exists inside a widget after `install.sh` has copied it there. The shared parts are `Look` (colors and
 sizes of a theme), `Panel` (background and outline), `LookPage` (the settings page), `Label`, `ScrollLabel` (long text),
-`Bar`, `Cover` (rounded picture) and `IconButton`. A new one also needs a line in `shared/qmldir`.
+`Bar`, `Graph`, `Divider`, `Cursor`, `Cover` (rounded picture) and `IconButton`. A new one also needs a line in `shared/qmldir`.
 
-`org.kde.plasma.private.mpris` is private to Plasma, so a Plasma update could change it. Only
-`widgets/nowplaying/contents/ui/Player.qml` uses it.
+`org.kde.plasma.private.mpris` and `org.kde.plasma.private.battery` are private to Plasma, so a Plasma update could
+change them. Only `Player.qml` in now playing and `Battery.qml` in the monitor use them.
+
+`widgets/monitor/contents/ui/stats.js` lists every stat and its sensors. To add a number to the monitor, add a line there.
 
 ## License
 

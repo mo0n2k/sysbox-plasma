@@ -1,5 +1,8 @@
 Bar 1.0 Bar.qml
 Cover 1.0 Cover.qml
+Cursor 1.0 Cursor.qml
+Divider 1.0 Divider.qml
+Graph 1.0 Graph.qml
 IconButton 1.0 IconButton.qml
 Label 1.0 Label.qml
 Look 1.0 Look.qml

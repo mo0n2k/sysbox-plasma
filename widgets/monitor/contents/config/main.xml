@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0">
+  <kcfgfile name=""/>
+  <group name="General">
+    <!-- a theme as text, see shared/themes.js; empty is the sysbox theme -->
+    <entry name="look" type="String"><default></default></entry>
+    <!-- which stats and parts to show, in order, as text, see stats.js; empty is the usual choice -->
+    <entry name="setup" type="String"><default></default></entry>
+    <!-- the drive in "storage": "all", or its id in ksystemstats -->
+    <entry name="drive" type="String"><default>all</default></entry>
+    <entry name="columns" type="Int"><default>1</default><min>1</min><max>4</max></entry>
+    <entry name="seconds" type="Int"><default>2</default><min>1</min><max>10</max></entry>
+    <!-- how many readings a graph shows -->
+    <entry name="readings" type="Int"><default>60</default><min>20</min><max>240</max></entry>
+    <entry name="fahrenheit" type="Bool"><default>false</default></entry>
+    <entry name="bits" type="Bool"><default>false</default></entry>
+  </group>
+</kcfg>

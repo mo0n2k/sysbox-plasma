@@ -1,0 +1,14 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Category": "System Information",
+        "Description": "A small, quiet system monitor: CPU, GPU, memory, temperature, network and more",
+        "Icon": "utilities-system-monitor",
+        "Id": "org.sysbox.monitor",
+        "License": "MIT",
+        "Name": "sysbox",
+        "Version": "1.0",
+        "Website": "https://github.com/mo0n2k/sysbox-plasma"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}
