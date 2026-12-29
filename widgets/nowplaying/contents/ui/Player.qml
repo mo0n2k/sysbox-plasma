@@ -77,6 +77,14 @@ Item {
     function previous() { player?.Previous() }
     function playPause() { player?.PlayPause() }
 
+    function seek(ms: real) {
+        if (!player?.canSeek || length <= 0)
+            return
+        player.position = Math.round(Math.max(0, Math.min(length, ms)) * 1000)
+        know(ms)
+        recheck()
+    }
+
     onPlayerChanged: { know((player?.position ?? 0) / 1000); recheck() }
     onTrackChanged: { know(0); recheck() }
     onLengthChanged: { tick(); recheck() }

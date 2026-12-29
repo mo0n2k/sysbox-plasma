@@ -10,6 +10,7 @@ Item {
 
     readonly property string style: look.v.bars
     property bool glides: false         // moves smoothly to a value that is far away
+    property bool showHead: false       // a handle at the end of the filled part
 
     // Goes to a new value in a few quick steps, for looks that sweep.
     property real shown: value || 0
@@ -59,5 +60,18 @@ Item {
                 color: index >= cells.lit ? root.look.track : index >= Math.round(root.split * cells.count) ? root.look.warning : root.look.bar
             }
         }
+    }
+
+    Rectangle {
+        readonly property real at: root.style === "smooth" ? fillBar.width : root.width * root.cleanValue
+        height: Math.round(root.implicitHeight + Math.max(6, root.implicitHeight * 0.8))
+        width: root.style === "segments" ? 4 : root.style === "blocks" ? Math.round(height * 0.6) : height
+        radius: root.style === "smooth" ? height / 2 : 0
+        x: Math.max(0, Math.min(root.width - width, at - width / 2))
+        anchors.verticalCenter: parent.verticalCenter
+        color: root.look.bar
+        opacity: root.showHead ? 1 : 0
+        visible: opacity > 0
+        Behavior on opacity { NumberAnimation { duration: root.look.fade } }
     }
 }

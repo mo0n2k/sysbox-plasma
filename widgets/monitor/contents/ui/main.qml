@@ -16,6 +16,7 @@ PlasmoidItem {
         id: view
 
         source: Readings {
+            id: readings
             parent: view
             setup: Stats.readSetup(root.cfg.setup)
             drive: root.cfg.drive
@@ -25,6 +26,14 @@ PlasmoidItem {
         json: root.cfg.look
         columnCount: root.cfg.columns
         options: ({ readings: root.cfg.readings, fahrenheit: root.cfg.fahrenheit, bits: root.cfg.bits })
+
+        Fit {
+            view: view
+            settings: root.cfg
+            wantedHeight: view.wantedHeight
+            wantedColumns: view.layout.length
+            ready: !readings.wantsGpu || readings.gpu !== ""
+        }
 
         Layout.minimumWidth: 140 * layout.length
         Layout.minimumHeight: 60

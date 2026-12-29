@@ -88,7 +88,7 @@ Item {
                                 look: theLook
                                 source: view.source
                                 options: view.options
-                                extra: slot.grows ? Math.min(160, Math.floor(column.spare / column.graphs)) : 0
+                                extra: slot.grows ? Math.floor(column.spare / column.graphs) : 0
                                 hidesName: view.single && theLook.hasTitle
                                 hasCursor: theLook.motion === "cursor" && column.index === 0 && slot.index === 0
                             }

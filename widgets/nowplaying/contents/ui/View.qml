@@ -19,6 +19,7 @@ Item {
     property int buttonMode: 0           // 0 on hover, 1 always, 2 never
 
     readonly property bool hovered: hover.hovered
+    readonly property real shownPosition: seek.pressed ? seek.place : player.position
 
     // The least height that fits the title, bar and times. Artist and album show when there is room.
     readonly property real minimumHeight: panel.extraHeight + (tall && showCover ? 60 + theLook.gap : 0) + content.coreHeight
@@ -155,9 +156,32 @@ Item {
                     Layout.fillWidth: true
                     Layout.topMargin: theLook.gap * 0.6
                     visible: view.showBar
-                    glides: true
+                    glides: !seek.pressed
+                    showHead: seek.enabled && (view.hovered || seek.pressed)
                     look: theLook
-                    value: view.player.length > 0 ? view.player.position / view.player.length : 0
+                    value: view.player.length > 0 ? view.shownPosition / view.player.length : 0
+
+                    // A click jumps there. While dragging, the song only jumps when the mouse lets go.
+                    MouseArea {
+                        id: seek
+                        anchors { fill: parent; topMargin: -8; bottomMargin: -theLook.rowGap }
+                        enabled: view.player.length > 0 && (view.player.player?.canSeek ?? false)
+                        cursorShape: Qt.PointingHandCursor
+                        preventStealing: true
+                        Accessible.role: Accessible.Slider
+                        Accessible.name: "Position in the song"
+
+                        readonly property real place: Math.max(0, Math.min(1, mouseX / width)) * view.player.length
+                        property string track           // a song that ends while dragging isn't skipped into
+                        onPressed: {
+                            track = view.player.track
+                            // Holding the mouse on a widget makes the desktop start editing it. Not here.
+                            for (let i = view.parent; i; i = i.parent)
+                                if (typeof i.cancelEdit === "function")
+                                    i.cancelEdit()
+                        }
+                        onReleased: if (track === view.player.track) view.player.seek(place)
+                    }
                 }
 
                 // The buttons sit between the two times, so showing them moves nothing.
@@ -175,7 +199,7 @@ Item {
                         visible: view.showTimes
                         look: theLook
                         dim: true
-                        text: clock(view.player.position)
+                        text: clock(view.shownPosition)
                         font.features: ({ "tnum": 1 })
                         scaleFactor: 0.87
 

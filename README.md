@@ -67,13 +67,18 @@ be wide or tall, and leave out any part you don't want.
 On its "Stats" page you turn each stat and each part on or off, put them in order, and choose 1 to 4 columns, how
 often it updates, how long the graphs are, and the units. Power, system and processes are off at first.
 
-To get separate panels, add the widget more than once and give each one its own stats. If a widget is too small for
-what it shows, everything shrinks to fit.
+To get separate panels, add the widget more than once and give each one its own stats.
+
+The widget gets shorter or taller by itself when you turn stats or parts on or off. A size you choose by hand stays
+until the next such change: extra height makes the graphs taller, and too little height shrinks everything to fit.
 
 The numbers come from Plasma's own sensor service, the one System Monitor uses. What your computer doesn't report
 shows as "n/a". The battery stat hasn't been tried on a real laptop yet.
 
 ## How now playing works
+
+Click the progress bar to jump to that spot in the song, or drag its handle. The handle shows while the mouse is over
+the widget.
 
 It reads players over MPRIS through the same module as Plasma's own Media Player widget. No Spotify login or API key.
 It prefers Spotify while that is open, or uses any player if you choose that.
@@ -142,7 +147,8 @@ sizes of a theme), `Panel` (background and outline), `LookPage` (the settings pa
 `Bar`, `Graph`, `Divider`, `Cursor`, `Cover` (rounded picture) and `IconButton`. A new one also needs a line in `shared/qmldir`.
 
 `org.kde.plasma.private.mpris` and `org.kde.plasma.private.battery` are private to Plasma, so a Plasma update could
-change them. Only `Player.qml` in now playing and `Battery.qml` in the monitor use them.
+change them. Only `Player.qml` in now playing and `Battery.qml` in the monitor use them. `Fit.qml` in the monitor resizes
+the widget through the desktop's own layout, which isn't a public interface either. Without it the size just stays.
 
 `widgets/monitor/contents/ui/stats.js` lists every stat and its sensors. To add a number to the monitor, add a line there.
 
