@@ -1,0 +1,14 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Category": "Multimedia",
+        "Description": "The song that is playing, with cover, progress and controls",
+        "Icon": "media-playback-start",
+        "Id": "org.sysbox.nowplaying",
+        "License": "MIT",
+        "Name": "sysbox now playing",
+        "Version": "1.0",
+        "Website": "https://github.com/mo0n2k/sysbox-plasma"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}
