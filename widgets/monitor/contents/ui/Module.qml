@@ -17,20 +17,22 @@ Column {
     readonly property var module: plan.module
     readonly property var value: { source.now; return module.value ? module.value(source.get) : undefined }
 
-    // The height without `extra`
+    // The height without `extra`. Not from `visible`: that is false for everything while the desktop is hidden.
     readonly property real naturalHeight: {
         let h = 0, n = 0
         for (const c of children)
-            if (c.visible && c.implicitHeight > 0) { h += c.implicitHeight; n++ }
+            if (c !== top && c.implicitHeight > 0 || c === top && top.used) { h += c.implicitHeight; n++ }
         return h + Math.max(0, n - 1) * spacing
     }
 
     spacing: Math.round(8 * look.v.spacing)
 
     Item {
+        id: top
+        readonly property bool used: !root.hidesName || root.module.value !== undefined
         width: parent.width
         implicitHeight: heading.implicitHeight
-        visible: !root.hidesName || root.module.value !== undefined
+        visible: used
 
         Sysbox.Label {
             id: heading

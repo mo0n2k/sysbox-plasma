@@ -28,15 +28,17 @@ PlasmoidItem {
         options: ({ readings: root.cfg.readings, fahrenheit: root.cfg.fahrenheit, bits: root.cfg.bits })
 
         Fit {
+            id: fit
             view: view
             settings: root.cfg
+            wants: [root.cfg.setup, root.cfg.columns, root.cfg.look].join("\n")
             wantedHeight: view.wantedHeight
             wantedColumns: view.layout.length
             ready: !readings.wantsGpu || readings.gpu !== ""
         }
 
-        Layout.minimumWidth: 140 * layout.length
-        Layout.minimumHeight: 60
+        Layout.minimumWidth: Math.max(140 * layout.length, fit.least.width)
+        Layout.minimumHeight: Math.max(60, fit.least.height)
         Layout.preferredWidth: 250 * layout.length
         Layout.preferredHeight: wantedHeight
     }
